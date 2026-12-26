@@ -26,13 +26,13 @@ header {
 h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
 header p { color: var(--soluk); }
 
-/* Beş kapak tek parça durur, biri açıktır. Dar ekranda üst üste dizilir. */
+/* Kapaklar tek parça durur, biri açıktır. Dar ekranda üst üste dizilir. */
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-height: 540px;
+  min-height: 590px;
 }
 
 .oyun {
@@ -93,6 +93,8 @@ h2 { font-size: 24px; line-height: 1.1; color: var(--renk); }
 .sur h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase; }
 .yaren  { --renk: #f3b32f; --odak: 50%; }
 .yaren h2 { font-family: "Avenir Next", "Nunito", system-ui, sans-serif; font-weight: 800; }
+.seal   { --renk: #5ad1ff; --odak: 82%; }
+.seal h2 { font-family: "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 900; text-transform: uppercase; }
 .boylar { --renk: #b9d58e; --odak: 50%; }
 
 /* Geniş ekranda ve yan çevrilmiş telefonda yan yana dizilir. */
@@ -100,8 +102,8 @@ h2 { font-size: 24px; line-height: 1.1; color: var(--renk); }
   main { flex-direction: row; min-height: 270px; }
   .oyun::after, .oyun.acik::after { background: linear-gradient(to top, rgb(8 10 9 / .92) 0, rgb(8 10 9 / .72) 26%, rgb(8 10 9 / 0) 58%); }
   .yazi { padding: 24px clamp(8px, 1.6vw, 20px); }
-  .ayrinti { width: min(400px, calc(50vw - 44px)); }
-  h2 { font-size: clamp(15px, 2.1vw, 26px); }
+  .ayrinti { width: min(400px, calc(44vw - 44px)); }
+  h2 { font-size: clamp(12px, 1.9vw, 26px); }
   .acik h2 { font-size: clamp(28px, 3.5vw, 44px); white-space: nowrap; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
