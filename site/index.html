@@ -18,9 +18,9 @@
     <p>Birini seç, yeni sekmede açılsın. İndirme yok.</p>
   </header>
 
-  <!-- Yeni oyun eklemek için bir <a class="oyun"> bloğunu kopyala; kapak 1280×720 jpg. -->
+  <!-- Yeni oyun eklemek için bir <a class="oyun"> bloğunu kopyala (acik yalnızca ilkinde olsun); kapak 1280×720 jpg. -->
   <main>
-    <a class="oyun zondi" href="https://skoc10.github.io/game-zondi/" target="_blank" rel="noopener">
+    <a class="oyun zondi acik" href="https://skoc10.github.io/game-zondi/" target="_blank" rel="noopener">
       <img src="kapak/zondi.jpg" alt="" width="1280" height="720" />
       <div class="yazi">
         <h2>ZONDI</h2>
@@ -81,5 +81,22 @@
       </div>
     </a>
   </main>
+
+  <script>
+    // Fareyle üzerine gelinen, klavyeyle seçilen ya da dokunulan kapak açılır.
+    // Dokunmatikte ilk dokunuş kapağı açar, ikincisi oyunu başlatır.
+    const oyunlar = document.querySelectorAll('.oyun');
+    const ac = (secilen) => oyunlar.forEach((o) => o.classList.toggle('acik', o === secilen));
+    let dokunma = false;
+    for (const oyun of oyunlar) {
+      oyun.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ac(oyun); });
+      oyun.addEventListener('focus', () => { if (oyun.matches(':focus-visible')) ac(oyun); });
+      oyun.addEventListener('pointerdown', (e) => { dokunma = e.pointerType !== 'mouse'; });
+      oyun.addEventListener('keydown', () => { dokunma = false; });
+      oyun.addEventListener('click', (e) => {
+        if (dokunma && !oyun.classList.contains('acik')) { e.preventDefault(); ac(oyun); }
+      });
+    }
+  </script>
 </body>
 </html>

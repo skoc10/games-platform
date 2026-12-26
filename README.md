@@ -20,5 +20,5 @@ Bütün oyunların tek sayfadan açıldığı GitHub Pages sitesi: https://skoc1
 ## Yeni oyun eklemek
 
 1. Kapağı `site/kapak/` klasörüne koy.
-2. `site/index.html` içinde bir `<a class="oyun">` bloğunu kopyalayıp bağlantıyı, adı ve açıklamayı değiştir.
+2. `site/index.html` içinde bir `<a class="oyun">` bloğunu kopyalayıp bağlantıyı, adı ve açıklamayı değiştir. `acik` sınıfı yalnızca ilk oyunda olsun.
 3. `site/style.css` içinde oyunun rengini (`--renk`) ve kapağın odak noktasını (`--odak`) ekle.

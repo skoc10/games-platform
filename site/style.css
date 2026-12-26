@@ -26,39 +26,55 @@ header {
 h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
 header p { color: var(--soluk); }
 
-/* Dar ekran ve dokunmatik: kapaklar alt alta, bütün bilgiler açık. */
+/* Beş kapak tek parça durur, biri açıktır. Dar ekranda üst üste dizilir. */
 main {
   flex: 1;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
+  min-height: 540px;
 }
 
 .oyun {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  background: #171b19;
   color: inherit;
   text-decoration: none;
+  transition: flex-grow .35s ease-out;
 }
+.oyun.acik { flex-grow: 4; }
 .oyun img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
   object-position: var(--odak, 50%) 50%;
+  filter: brightness(.8);
+  transition: filter .35s;
+}
+.oyun.acik img { filter: none; }
+.oyun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgb(8 10 9 / .8), rgb(8 10 9 / 0) 70%);
+}
+.oyun.acik::after {
+  background: linear-gradient(to top, rgb(8 10 9 / .94) 0, rgb(8 10 9 / .76) 45%, rgb(8 10 9 / 0) 90%);
 }
 .oyun:focus-visible { outline: 3px solid var(--renk); outline-offset: -3px; }
 
-.yazi { padding: 16px 20px 24px; }
-.ayrinti { max-width: 400px; }
-.cihaz { margin-top: 6px; color: #c3c7bf; font-size: 14px; }
+.yazi { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; padding: 16px 20px; }
+.ayrinti { display: none; max-width: 400px; padding-top: 6px; }
+.acik .ayrinti { display: block; }
+.cihaz { margin-top: 4px; color: #c3c7bf; font-size: 14px; }
 .oyna {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: 12px;
   padding: 9px 26px;
   border-radius: 4px;
   background: var(--renk);
@@ -67,7 +83,8 @@ main {
 }
 
 /* Başlıklar her oyunun kendi menüsündeki yazıya benzer. */
-h2 { margin-bottom: 6px; font-size: 34px; line-height: 1.1; color: var(--renk); }
+h2 { font-size: 24px; line-height: 1.1; color: var(--renk); }
+.acik h2 { font-size: 34px; }
 .zondi  { --renk: #93f04f; --odak: 78%; }
 .zondi h2 { font-family: "Trebuchet MS", sans-serif; }
 .orman  { --renk: #ffb545; --odak: 62%; }
@@ -78,42 +95,18 @@ h2 { margin-bottom: 6px; font-size: 34px; line-height: 1.1; color: var(--renk); 
 .yaren h2 { font-family: "Avenir Next", "Nunito", system-ui, sans-serif; font-weight: 800; }
 .boylar { --renk: #b9d58e; --odak: 50%; }
 
-@media (min-width: 700px) {
-  main { grid-template-columns: 1fr 1fr; }
-  .oyun:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .oyun:last-child:nth-child(odd) img { aspect-ratio: 21 / 9; }
+/* Geniş ekranda ve yan çevrilmiş telefonda yan yana dizilir. */
+@media (min-width: 1000px), (orientation: landscape) and (min-width: 640px) {
+  main { flex-direction: row; min-height: 270px; }
+  .oyun::after, .oyun.acik::after { background: linear-gradient(to top, rgb(8 10 9 / .92) 0, rgb(8 10 9 / .72) 26%, rgb(8 10 9 / 0) 58%); }
+  .yazi { padding: 24px clamp(8px, 1.6vw, 20px); }
+  .ayrinti { width: min(400px, calc(50vw - 44px)); }
+  h2 { font-size: clamp(15px, 2.1vw, 26px); }
+  .acik h2 { font-size: clamp(28px, 3.5vw, 44px); white-space: nowrap; }
 }
-
-/* Geniş ekran ve fare: beş kapak yan yana, üzerine gelinen açılır. */
-@media (min-width: 1000px) and (hover: hover) {
-  main { display: flex; min-height: 480px; }
-  .oyun { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .35s ease-out; }
-  .oyun img, .oyun:last-child:nth-child(odd) img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
-    filter: brightness(.8);
-    transition: filter .35s;
-  }
-  .oyun::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(8 10 9 / .92) 0, rgb(8 10 9 / .72) 26%, rgb(8 10 9 / 0) 58%);
-  }
-  .yazi { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; padding: 24px 20px; }
-  h2 { font-size: 26px; margin-bottom: 0; }
-  .ayrinti { display: none; width: 400px; padding-top: 8px; }
-
-  .oyun:is(:hover, :focus-visible),
-  main:not(:has(.oyun:hover, .oyun:focus-visible)) .oyun:first-child { flex-grow: 4; }
-  main .oyun:is(:hover, :focus-visible):nth-child(n) img,
-  main:not(:has(.oyun:hover, .oyun:focus-visible)) .oyun:first-child img { filter: none; }
-  .oyun:is(:hover, :focus-visible) h2,
-  main:not(:has(.oyun:hover, .oyun:focus-visible)) .oyun:first-child h2 { font-size: 44px; white-space: nowrap; }
-  .oyun:is(:hover, :focus-visible) .ayrinti,
-  main:not(:has(.oyun:hover, .oyun:focus-visible)) .oyun:first-child .ayrinti { display: block; }
+@media (orientation: landscape) and (max-height: 500px) {
+  header { padding-block: 8px; }
+  .yazi { padding-block: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
