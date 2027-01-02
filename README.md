@@ -4,6 +4,7 @@ Bütün oyunların tek sayfadan açıldığı GitHub Pages sitesi: https://skoc1
 
 | Oyun | Repo | Nereden açılır |
 |---|---|---|
+| Arı Oyunu | [game-bee](https://github.com/skoc10/game-bee) | Kendi Pages sayfası |
 | Zondi | [game-zondi](https://github.com/skoc10/game-zondi) | Kendi Pages sayfası |
 | Orman | [game-orman](https://github.com/skoc10/game-orman) | Kendi Pages sayfası |
 | Sur Ötesi | [game-attack-on-titan](https://github.com/skoc10/game-attack-on-titan) | Kendi Pages sayfası |

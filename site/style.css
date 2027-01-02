@@ -15,6 +15,7 @@
 html { overflow-x: hidden; }
 
 /* Her oyunun rengi kendi kapağından gelir: levhası, düğmesi ve açıkken bütün sayfa bu renktir. */
+.ari,    :root:has(.ari.acik)    { --renk: #ffb734; --murekkep: #1c0e29; }
 .zondi,  :root:has(.zondi.acik)  { --renk: #7be02a; --murekkep: #10210a; }
 .orman,  :root:has(.orman.acik)  { --renk: #74486a; --murekkep: #fff3e6; }
 .sur,    :root:has(.sur.acik)    { --renk: #23528a; --murekkep: #fff8e8; }
@@ -23,6 +24,7 @@ html { overflow-x: hidden; }
 .boylar, :root:has(.boylar.acik) { --renk: #b81f1c; --murekkep: #fff4e4; }
 
 /* Kapağın her ekranda görünmesi gereken noktası. */
+.ari    { --odak: 67% 72%; }
 .zondi  { --odak: 50% 30%; }
 .orman  { --odak: 50% 78%; }
 .sur    { --odak: 50% 22%; }
@@ -123,6 +125,7 @@ main {
 /* Başlıklar her oyunun kendi havasında. */
 h2 { font-size: calc(var(--boy) * 1px); line-height: 1; }
 .acik h2 { font-size: calc(var(--boy) * 1.35px); margin-bottom: 6px; white-space: nowrap; }
+.ari    h2 { --boy: 27; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; }
 .zondi  h2 { --boy: 21; font-family: "Rubik Mono One", sans-serif; font-weight: 400; }
 .orman  h2 { --boy: 40; font-family: "Amatic SC", cursive; font-weight: 700; text-transform: uppercase; }
 .sur    h2 { --boy: 24; font-family: Cinzel, Georgia, serif; font-weight: 800; }
@@ -144,9 +147,9 @@ h2 { font-size: calc(var(--boy) * 1px); line-height: 1; }
   .oyun, .oyun.acik { flex: 1 1 0; flex-direction: column; transform: skewX(calc(-1 * var(--egim))); }
   .oyun.acik { flex-grow: 4.6; }
   .oyun:first-child, .oyun:first-child.acik { flex-basis: calc(2 * var(--pay) + 14px); }
-  .oyun:last-child, .oyun:last-child.acik { --alt: 0px; flex-basis: 0; margin-bottom: 0; }
+  .oyun:last-child, .oyun:last-child.acik { --alt: 0px; flex-basis: calc(10px + 1vw); margin-bottom: 0; }
   .kapak { margin: 0 calc(-2 * var(--pay)); transform: skewX(var(--egim)); }
-  .levha, .acik .levha { width: 100%; min-height: clamp(54px, 13vh, 112px); padding: 12px clamp(8px, 1.2vw, 26px); }
+  .levha, .acik .levha { width: 100%; min-height: clamp(54px, 13vh, 112px); padding: 12px clamp(6px, 1vw, 26px); }
   .oyun:first-child .levha { padding-left: calc(2 * var(--pay) + 20px); }
   .acik:not(:first-child) .levha { padding-left: clamp(16px, 2vw, 40px); }
   .yazi { transform: skewX(var(--egim)); }
@@ -156,11 +159,11 @@ h2 { font-size: calc(var(--boy) * 1px); line-height: 1; }
   .acik h2 { font-size: calc(var(--boy) * clamp(1px, .135vw, 2.3px)); }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  header { padding-block: 4px; }
+  header { padding-block: 4px; font-size: 14px; }
   h1 { font-size: 30px; }
   .levha, .acik .levha { padding-block: 6px; }
   .ayrinti { font-size: 14px; line-height: 1.35; }
-  .ayrinti > div { width: min(29em, 40vw); }
+  .ayrinti > div { width: min(29em, 35vw); }
   .acik h2 { margin-bottom: 2px; }
   .oyna { margin-top: 5px; padding-block: .1em .15em; }
 }
